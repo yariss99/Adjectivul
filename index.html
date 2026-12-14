@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia adjectivelor – CRED ÎN EDUCAȚIE | V.01</title>
+<style>
+:root{
+  --navy:#17345b;--blue:#2879b9;--cyan:#54c9df;--gold:#ffd36b;
+  --cream:#fffaf0;--ink:#24344b;--muted:#66758a;--green:#24966b;
+  --red:#d85b63;--card:#ffffff;--shadow:0 18px 45px rgba(27,55,89,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 12% 8%,#fff5c9 0,transparent 28%),radial-gradient(circle at 90% 15%,#d7f7ff 0,transparent 27%),linear-gradient(135deg,#e9f7ff,#f8f2ff 55%,#fff4df)}
+button{font:inherit;cursor:pointer}
+.app{max-width:1120px;margin:0 auto;padding:24px 18px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.top-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.toolbtn{border:1px solid #cfe0ed;background:#ffffffdf;color:#244e70;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:900;box-shadow:0 4px 12px #17345b12}
+.toolbtn:hover{background:#eaf8fc;border-color:#76c8dc}
+.offline-note{display:none;margin:-8px 0 16px;padding:11px 14px;border-radius:12px;background:#eaf8f0;border:1px solid #b9e6cd;color:#216b4b;font-size:13px;line-height:1.4}
+.offline-note.show{display:block}
+body.presentation .app{max-width:1500px;padding:14px}
+body.presentation .hero{padding:18px 24px;margin-bottom:12px}
+body.presentation .hero h1{font-size:clamp(32px,4vw,54px)}
+body.presentation .layout{grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+body.presentation .quiz{padding:30px}
+body.presentation .question{font-size:clamp(25px,3vw,36px)}
+body.presentation .option-label{font-size:19px}
+body.presentation .option{padding:17px}
+body.presentation .footer{margin-top:10px}
+.text-answer{width:100%;border:2px solid #d8e5ee;border-radius:14px;padding:15px;font:700 17px "Trebuchet MS",Arial,sans-serif;color:var(--navy);outline:none}
+.text-answer:focus{border-color:#258eb9;box-shadow:0 0 0 3px #36b8d31b}
+@media(max-width:800px){.topbar{flex-direction:column}.top-controls{justify-content:flex-start}.toolbtn{font-size:11px;padding:8px 10px}}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#1d4e83,#2c9ac5);border:3px solid #f6d77e;box-shadow:0 5px 14px #17345b33;font-size:23px}
+.brand strong{display:block;color:var(--navy);font-size:15px;letter-spacing:1.2px}
+.brand small{display:block;color:#718096;font-size:11px;margin-top:3px;letter-spacing:.5px}
+.version{background:#ffffffb8;border:1px solid #d6e5f0;padding:8px 13px;border-radius:30px;color:#49627b;font-weight:800;font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:28px 30px;color:white;background:linear-gradient(115deg,#183d6a,#237eae 65%,#45b8c8);box-shadow:var(--shadow);margin-bottom:20px}
+.hero:after{content:"✦";position:absolute;right:9%;top:-35px;font-size:190px;color:#ffffff17;transform:rotate(15deg)}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:0 0 8px;line-height:1.1;position:relative;z-index:1}
+.hero p{margin:0;max-width:660px;color:#e3f7ff;font-size:15px;line-height:1.5;position:relative;z-index:1}
+.hero .tag{display:inline-block;margin-top:16px;background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) 270px;gap:20px;align-items:start}
+.panel{background:#ffffffdf;border:1px solid #ffffff;border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.quiz{padding:24px}
+.sidebar{padding:20px;position:sticky;top:15px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#52677f;margin-bottom:9px}
+.progress{height:10px;background:#e6edf4;border-radius:20px;overflow:hidden;margin-bottom:23px}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#35b9d1,#4e9be3);border-radius:20px;transition:width .3s}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pill{font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;padding:6px 10px;border-radius:20px;background:#e6f7fb;color:#147c9b}
+.qnum{font-size:12px;color:#8290a2;font-weight:800}
+.question{font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--navy);font-weight:900;margin:0 0 19px}
+.instruction{font-size:13px;color:var(--muted);margin:-9px 0 15px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;border:2px solid #e3ebf2;background:#fff;border-radius:15px;padding:13px 15px;color:#33465d;transition:.18s}
+.option:hover{border-color:#82cde0;transform:translateY(-1px);background:#f8fdff}
+.option.selected{border-color:#258eb9;background:#eaf8fc;box-shadow:0 0 0 3px #36b8d31b}
+.option.correct{border-color:#37a879;background:#edfaf3}
+.option.wrong{border-color:#df777b;background:#fff1f1}
+.letter{flex:0 0 27px;height:27px;border-radius:9px;background:#edf2f7;display:grid;place-items:center;font-size:12px;font-weight:900;color:#53677e}
+.option.selected .letter{background:#258eb9;color:#fff}
+.option-label{font-size:15px;line-height:1.35;font-weight:700;padding-top:3px}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:14px;line-height:1.45;font-size:14px}
+.feedback.show{display:block}
+.feedback.good{background:#eaf8f0;border:1px solid #b9e6cd;color:#216b4b}
+.feedback.bad{background:#fff1f1;border:1px solid #f1c4c6;color:#91434a}
+.hintbox{margin-top:13px}
+.hintbtn{border:0;background:transparent;color:#247ba5;font-size:13px;font-weight:800;padding:7px 0}
+.hinttext{display:none;background:#fff8df;border:1px solid #f3dfa0;border-radius:12px;padding:11px 13px;color:#745d20;font-size:13px;line-height:1.4}
+.hinttext.show{display:block}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:13px;padding:12px 19px;font-weight:900;transition:.15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.primary{color:#fff;background:linear-gradient(135deg,#237eb0,#35abc4);box-shadow:0 6px 15px #258db333}
+.primary:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+.secondary{background:#edf2f7;color:#52677f}
+.sidebar h3{margin:0 0 15px;color:var(--navy);font-size:17px}
+.scorecircle{width:118px;height:118px;border-radius:50%;margin:5px auto 16px;background:conic-gradient(#35abc4 0deg,#e8eef4 0deg);display:grid;place-items:center;position:relative}
+.scorecircle:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.scoreinner{position:relative;text-align:center}
+.scoreinner strong{display:block;font-size:27px;color:var(--navy)}
+.scoreinner small{font-size:11px;color:#8190a2;font-weight:800}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px;color:#66758a}
+.stat strong{color:var(--navy)}
+.rules{margin-top:17px;background:#f2f9fc;border-radius:15px;padding:13px}
+.rules strong{font-size:12px;color:#247ba5}
+.rules p{font-size:12px;line-height:1.5;color:#60758a;margin:6px 0 0}
+.result{display:none;text-align:center;padding:35px 20px}
+.result.show{display:block}
+.result .trophy{font-size:60px}
+.result h2{color:var(--navy);font-size:30px;margin:10px 0}
+.result p{color:#62748a;line-height:1.55}
+.resultscore{font-size:42px;font-weight:900;color:#2388ae;margin:15px 0}
+.resultnote{max-width:560px;margin:0 auto 20px;background:#f1f8fb;padding:16px;border-radius:15px}
+.footer{text-align:center;color:#7890a3;font-size:11px;margin-top:20px;letter-spacing:.3px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;order:-1}.sidebar .rules{display:none}.sidebar h3{display:none}.scorecircle{width:80px;height:80px;margin:0 auto 8px}.scoreinner strong{font-size:20px}.stat{display:none}.topbar{align-items:flex-start}.hero{padding:23px}.quiz{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="topbar">
+  <div class="brand"><div class="logo">✦</div><div><strong>CRED ÎN EDUCAȚIE</strong><small>ÎNVĂȚ CU SENS. GÂNDESC CU ÎNCREDERE.</small></div></div>
+  <div class="top-controls">
+   <button class="toolbtn" id="regenerateBtn" type="button">↻ Regenerează sarcinile</button>
+   <button class="toolbtn" id="presentBtn" type="button">⛶ Prezentare</button>
+   <button class="toolbtn" id="offlineBtn" type="button">◉ Mod offline</button>
+   <div class="version">VERSIUNEA 0.2</div>
+  </div>
+ </div>
+ <div class="offline-note" id="offlineNote" role="status">Jocul este pregătit pentru utilizare offline. Salvează acest fișier HTML pe dispozitiv și deschide-l în browser, fără conexiune la internet.</div>
+ <section class="hero">
+  <h1>Academia adjectivelor</h1>
+  <p>Un antrenament interactiv de gramatică. Citește cu atenție, gândește, alege răspunsul și descoperă cât de bine stăpânești adjectivul!</p>
+  <span class="tag">LIMBA ȘI LITERATURA ROMÂNĂ · CLASA A IV-A</span>
+ </section>
+ <div class="layout">
+  <main class="panel quiz" id="quizPanel">
+   <div id="quizContent">
+    <div class="progress-head"><span id="progressLabel">Întrebarea 1 din 15</span><span id="progressPercent">10%</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="qmeta"><span class="pill" id="typePill">Alege un răspuns</span><span class="qnum" id="qnum">EXERCIȚIUL 01</span></div>
+    <h2 class="question" id="question"></h2>
+    <p class="instruction" id="instruction"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="hintbox"><button class="hintbtn" id="hintBtn">💡 Afișează un indiciu</button><div class="hinttext" id="hintText"></div></div>
+    <div class="actions"><button class="btn secondary" id="restartBtn">↻ Reia</button><button class="btn primary" id="checkBtn">Verifică răspunsul</button><button class="btn primary" id="nextBtn" style="display:none">Continuă →</button></div>
+   </div>
+   <div class="result" id="result">
+    <div class="trophy">🏆</div><h2>Felicitări!</h2>
+    <p>Ai încheiat antrenamentul de la Academia adjectivelor.</p>
+    <div class="resultscore" id="finalScore">0 / 15</div>
+    <div class="resultnote" id="resultNote"></div>
+    <button class="btn primary" onclick="restartQuiz()">Încearcă din nou</button>
+   </div>
+  </main>
+  <aside class="panel sidebar">
+   <h3>Progresul tău</h3>
+   <div class="scorecircle" id="scoreCircle"><div class="scoreinner"><strong id="scoreNow">0</strong><small>PUNCTE</small></div></div>
+   <div class="stat"><span>Răspunsuri verificate</span><strong id="answeredNow">0 / 15</strong></div>
+   <div class="stat"><span>Răspunsuri corecte</span><strong id="correctNow">0</strong></div>
+   <div class="stat"><span>Întrebări rămase</span><strong id="remainingNow">10</strong></div>
+   <div class="rules"><strong>CE EXERSĂM?</strong><p>Identificarea adjectivului · substantivul determinat · acordul în gen și număr · sinonime și antonime · formarea adjectivelor · exprimarea nuanțată.</p></div>
+  </aside>
+ </div>
+ <div class="footer">CRED ÎN EDUCAȚIE · Învăț cu sens. Gândesc cu încredere. Cresc prin descoperire.</div>
+</div>
+<script>
+const questions = [
+ {type:"single",label:"Alege un răspuns",q:"În enunțul «În grădina însorită înfloreau florile parfumate», ce adjectiv determină substantivul «florile»?",opts:["însorită","parfumate","înfloreau","grădina"],correct:[1],why:["«Însorită» determină substantivul «grădina», nu «florile».","«Parfumate» determină substantivul «florile» și exprimă o însușire a acestora.","«Înfloreau» este verbul care exprimă acțiunea.","«Grădina» este substantivul determinat de adjectivul «însorită». "],hint:"Caută cuvântul care exprimă o însușire a florilor."},
+ {type:"tf",label:"Adevărat sau fals",q:"În enunțul «Copiii veseli se joacă în curte», adjectivul «veseli» este la genul masculin și numărul plural.",opts:["Adevărat","Fals"],correct:[0],why:["«Veseli» se acordă cu substantivul «copiii», masculin, plural.","Adjectivul «veseli» este la masculin, plural, deoarece determină substantivul «copiii»."],hint:"Analizează genul și numărul substantivului determinat."},
+ {type:"single",label:"Alege un răspuns",q:"Care variantă conține adjectivul acordat corect cu substantivul?",opts:["O fetiță curajos","Două păsări colorate","Niște brazi înalt","O floare parfumat"],correct:[1],why:["«Curajos» este la masculin singular; forma corectă este «curajoasă».","«Colorate» este la feminin plural și se acordă corect cu «păsări».","«Înalt» este la masculin singular; pentru «brazi» se folosește «înalți».","«Parfumat» este la masculin singular; pentru «floare» se folosește «parfumată»."],hint:"Compară genul și numărul substantivului cu forma adjectivului."},
+ {type:"multi",label:"Selectează toate variantele corecte",q:"Selectează toate adjectivele din enunțul: «Norii cenușii acopereau cerul senin, iar vântul rece sufla peste câmp.»",opts:["cenușii","acopereau","senin","rece"],correct:[0,2,3],why:["«Cenușii» exprimă o însușire a norilor.","«Acopereau» este verb, deoarece exprimă o acțiune.","«Senin» exprimă o însușire a cerului.","«Rece» exprimă o însușire a vântului."],hint:"Adjectivele exprimă însușiri. Verifică ce cuvinte descriu norii, cerul și vântul."},
+ {type:"single",label:"Alege un răspuns",q:"Care este un sinonim potrivit pentru adjectivul «vesel»?",opts:["trist","bucuros","liniștit","obosit"],correct:[1],why:["«Trist» exprimă o însușire opusă, nu asemănătoare.","«Bucuros» are un sens asemănător cu «vesel».","«Liniștit» exprimă o altă însușire și nu este sinonim direct pentru «vesel».","«Obosit» exprimă o stare diferită de cea sugerată de «vesel»."],hint:"Gândește-te la un cuvânt care exprimă aceeași stare sufletească."},
+ {type:"single",label:"Alege un răspuns",q:"Care este antonimul adjectivului «generos»?",opts:["darnic","altruist","zgârcit","prietenos"],correct:[2],why:["«Darnic» are un sens asemănător cu «generos».","«Altruist» exprimă o însușire apropiată de «generos».","«Zgârcit» exprimă o însușire opusă lui «generos».","«Prietenos» descrie o altă însușire, fără a fi antonimul lui «generos»."],hint:"Caută adjectivul care descrie o persoană care nu dorește să împartă ceea ce are."},
+ {type:"single",label:"Alege un răspuns",q:"Alege adjectivul format de la substantivul «argint», cu sensul «care are culoarea sau strălucirea argintului».",opts:["argintesc","argintiu","argintat","argintar"],correct:[1],why:["În acest context, forma uzuală cerută este «argintiu».","«Argintiu» este adjectivul care exprimă culoarea sau strălucirea asemănătoare argintului.","«Argintat» înseamnă acoperit cu argint.","«Argintar» denumește o persoană care prelucrează obiecte din argint."],hint:"Amintește-ți modelul de formare a adjectivelor cu terminația -iu."},
+ {type:"single",label:"Alege un răspuns",q:"În care variantă adjectivul este așezat înaintea substantivului determinat?",opts:["poveste frumoasă","copil curios","frumoasa poveste","floare parfumată"],correct:[2],why:["Adjectivul «frumoasă» este așezat după substantivul «poveste».","Adjectivul «curios» este așezat după substantivul «copil».","Adjectivul «frumoasa» este așezat înaintea substantivului «poveste».","Adjectivul «parfumată» este așezat după substantivul «floare»."],hint:"Urmărește ordinea cuvintelor în fiecare grup."},
+ {type:"tf",label:"Adevărat sau fals",q:"În enunțul «Am admirat o casă frumoasă», adjectivul «frumoasă» determină verbul «am admirat».",opts:["Adevărat","Fals"],correct:[1],why:["Adjectivul nu determină verbul. «Frumoasă» determină substantivul «casă».","«Frumoasă» determină substantivul «casă», exprimând o însușire a acesteia."],hint:"Identifică substantivul care primește însușirea exprimată de adjectiv."},
+ {type:"single",label:"Alege un răspuns",q:"Care enunț conține două adjective care determină același substantiv?",opts:["Copilul citește o carte și desenează.","Am văzut o floare delicată și parfumată.","Păsările zboară deasupra pădurii.","Copilul vesel aleargă repede."],correct:[1],why:["Enunțul nu conține două adjective care să determine același substantiv.","«Delicată» și «parfumată» determină ambele substantivul «floare».","Enunțul conține substantive și un verb, dar nu două adjective.","Enunțul conține un singur adjectiv, «vesel», care determină substantivul «copilul»."],hint:"Caută un substantiv însoțit de două cuvinte care îi exprimă însușirile."}
+,
+ {type:"multi",label:"Recunoaște adjectivele",q:"Identifică toate adjectivele din enunțul: «În dimineața răcoroasă, copiii curioși au pornit spre pădurea deasă.»",opts:["dimineața","răcoroasă","curioși","au pornit","deasă"],correct:[1,2,4],why:["«Dimineața» este substantiv.","«Răcoroasă» exprimă o însușire a dimineții.","«Curioși» exprimă o însușire a copiilor.","«Au pornit» este grup verbal.","«Deasă» exprimă o însușire a pădurii."],hint:"Caută termenii care exprimă însușiri ale dimineții, copiilor și pădurii."},
+ {type:"single",label:"Alege un răspuns",q:"În propoziția «Mingea roșie a rămas lângă poartă», care este substantivul determinat de adjectivul «roșie»?",opts:["mingea","a rămas","lângă","poartă"],correct:[0],why:["«Roșie» exprimă o însușire a substantivului «mingea».","«A rămas» este grup verbal.","«Lângă» este prepoziție.","«Poartă» este substantiv, dar nu este determinat de adjectivul «roșie»."],hint:"Întreabă «care minge?»."},
+ {type:"fill",label:"Completează cu un adjectiv",q:"Completează propoziția cu un adjectiv potrivit: «Bunica ne-a pregătit o prăjitură ________.»",answers:["delicioasă","gustoasă","dulce","proaspătă"],why:"Adjectivul ales trebuie să exprime o însușire potrivită pentru substantivul «prăjitură» și să fie la feminin, singular.",hint:"Alege un adjectiv la feminin, singular, care să se potrivească sensului propoziției."},
+ {type:"fill",label:"Completează cu un adjectiv",q:"Completează propoziția cu un adjectiv potrivit: «Pe cer au apărut nori ________.»",answers:["cenușii","albi","pufoși","întunecați"],why:"Adjectivul trebuie să se acorde cu substantivul «nori» (masculin, plural).",hint:"Substantivul «nori» este la masculin, plural. Alege o formă care se acordă corect."},
+ {type:"fill",label:"Completează cu un adjectiv",q:"Completează propoziția cu un adjectiv potrivit: «În biblioteca școlii am descoperit o carte ________.»",answers:["interesantă","captivantă","frumoasă","nouă"],why:"Adjectivul trebuie să exprime o însușire potrivită pentru «carte» și să fie la feminin, singular.",hint:"Gândește-te la o însușire a unei cărți și verifică acordul la feminin, singular."}
+];
+let index=0, selected=[], locked=false, score=0, answered=0, correctCount=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];selected=[];locked=false;
+ $("quizContent").style.display="block";$("result").classList.remove("show");
+ $("progressLabel").textContent=`Întrebarea ${index+1} din ${questions.length}`;
+ $("progressPercent").textContent=`${Math.round((index+1)/questions.length*100)}%`;
+ $("progressBar").style.width=`${index/questions.length*100}%`;
+ $("qnum").textContent=`EXERCIȚIUL ${String(index+1).padStart(2,"0")}`;
+ $("typePill").textContent=q.label;$("question").textContent=q.q;
+ $("instruction").textContent=q.type==="multi"?"Poți selecta mai multe răspunsuri.":q.type==="fill"?"Scrie un adjectiv potrivit, respectând sensul și acordul.":"Selectează varianta pe care o consideri corectă.";
+ $("options").innerHTML="";
+ if(q.type==="fill"){
+  const input=document.createElement("input");input.type="text";input.id="textAnswer";input.className="text-answer";input.placeholder="Scrie aici adjectivul...";
+  input.setAttribute("aria-label","Adjectivul ales");input.addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("options").appendChild(input);
+ } else q.opts.forEach((o,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.innerHTML=`<span class="letter">${q.type==="tf"?(i===0?"A":"F"):String.fromCharCode(65+i)}</span><span class="option-label"></span>`;
+  b.querySelector(".option-label").textContent=o;b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+ });
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("hintText").classList.remove("show");$("hintText").textContent=q.hint;
+ $("hintBtn").style.display="inline-block";$("checkBtn").style.display="inline-block";$("checkBtn").disabled=false;$("nextBtn").style.display="none";
+ updateStats();
+}
+function choose(i){
+ if(locked)return;const q=questions[index];
+ if(q.type!=="multi")selected=[i];else selected=selected.includes(i)?selected.filter(x=>x!==i):[...selected,i];
+ [...$("options").children].forEach((el,j)=>el.classList.toggle("selected",selected.includes(j)));
+}
+function check(){
+ if(locked)return;
+ const q=questions[index];
+ let typed="";
+ if(q.type==="fill"){
+  typed=($("textAnswer")?.value||"").trim().toLocaleLowerCase("ro-RO").replace(/[.!?]/g,"");
+  if(!typed)return;
+ } else if(selected.length===0)return;
+ const right=q.correct||[];
+ const ok=q.type==="fill"?q.answers.some(a=>a.toLocaleLowerCase("ro-RO")===typed):(selected.length===right.length&&selected.every(x=>right.includes(x)));
+ locked=true;answered++;if(ok){score++;correctCount++;}
+ if(q.type==="fill"){
+  $("textAnswer").disabled=true;
+  $("textAnswer").style.borderColor=ok?"#37a879":"#df777b";
+ } else [...$("options").children].forEach((el,i)=>{
+  if(right.includes(i))el.classList.add("correct");
+  else if(selected.includes(i))el.classList.add("wrong");
+ });
+ let detail=q.type==="fill"?`<div style="margin-top:7px">${q.why}<br><b>Exemple de răspunsuri potrivite:</b> ${q.answers.join(", ")}.</div>`:q.why.map((w,i)=>`<div style="margin-top:5px"><b>${q.type==="tf"?(i===0?"Adevărat":"Fals"):String.fromCharCode(65+i)+")"}</b> ${w}</div>`).join("");
+ $("feedback").className=`feedback show ${ok?"good":"bad"}`;
+ $("feedback").innerHTML=`<strong>${ok?"Foarte bine! Ai răspuns corect.":"Mai analizează cu atenție!"}</strong><div style="margin-top:7px">${ok?"Ai identificat corect răspunsul.":"Răspunsul corect este evidențiat. Recitește explicațiile:"}</div>${detail}`;
+ $("checkBtn").style.display="none";$("nextBtn").style.display="inline-block";$("nextBtn").textContent=index===questions.length-1?"Vezi rezultatul":"Continuă →";
+ $("hintBtn").style.display="none";updateStats();
+}
+function next(){if(index<questions.length-1){index++;render()}else showResult()}
+function updateStats(){
+ $("scoreNow").textContent=score;$("answeredNow").textContent=`${answered} / ${questions.length}`;
+ $("correctNow").textContent=correctCount;$("remainingNow").textContent=questions.length-answered;
+ $("scoreCircle").style.background=`conic-gradient(#35abc4 ${score/questions.length*360}deg,#e8eef4 0deg)`;
+}
+function showResult(){
+ $("quizContent").style.display="none";$("result").classList.add("show");
+ $("finalScore").textContent=`${score} / ${questions.length} puncte`;
+ const pct=score/questions.length*100;
+ let msg=pct===100?"Excelent! Stăpânești foarte bine noțiunile despre adjectiv.":pct>=80?"Foarte bine! Ai cunoștințe solide. Mai exersează doar detaliile care ți-au dat de gândit.":pct>=60?"Bine! Ai înțeles multe dintre noțiuni. Reia exercițiile la care ai avut nevoie de corectare.":"Continuă să exersezi! Recitește exemplele și urmărește acordul adjectivului cu substantivul.";
+ $("resultNote").textContent=msg;$("progressBar").style.width="100%";$("progressLabel").textContent="Evaluare încheiată";$("progressPercent").textContent="100%";
+}
+function restartQuiz(){index=0;score=0;answered=0;correctCount=0;render()}
+$("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",next);
+$("restartBtn").addEventListener("click",restartQuiz);
+$("hintBtn").addEventListener("click",()=>{$("hintText").classList.toggle("show");$("hintBtn").textContent=$("hintText").classList.contains("show")?"Ascunde indiciul":"💡 Afișează un indiciu"});
+$("regenerateBtn").addEventListener("click",()=>{questions.sort(()=>Math.random()-.5);restartQuiz();});
+$("presentBtn").addEventListener("click",async()=>{
+ try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();document.body.classList.add("presentation");$("presentBtn").textContent="⤢ Ieșire prezentare";}
+ else{await document.exitFullscreen();document.body.classList.remove("presentation");$("presentBtn").textContent="⛶ Prezentare";}}
+ catch(e){document.body.classList.toggle("presentation");}
+});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){document.body.classList.remove("presentation");$("presentBtn").textContent="⛶ Prezentare";}});
+$("offlineBtn").addEventListener("click",()=>{$("offlineNote").classList.toggle("show");$("offlineBtn").textContent=$("offlineNote").classList.contains("show")?"✓ Offline disponibil":"◉ Mod offline";});
+function restartQuiz(){index=0;score=0;answered=0;correctCount=0;render()}
+render();
+</script>
+</body>
+</html>
